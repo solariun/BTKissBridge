@@ -2,7 +2,8 @@
 #  BTKissBridge — Bluetooth (BLE + Classic) KISS TNC bridge for AX.25
 #  SPDX-License-Identifier: MIT
 # -----------------------------------------------------------------------------
-#  make                 bin/bt_kiss_bridge, bin/bt_sniffer (+ bin/ble_kiss_bridge link)
+#  make                 bin/bt_kiss_bridge, bin/bt_sniffer (+ bin/ble_kiss_bridge link);
+#                       or one of them: make bt_kiss_bridge | bt_sniffer
 #  make install         to $(PREFIX)/bin (default /usr/local), the monitor script
 #                       to ~/.btkissbridge/ (PREFIX=/usr for system installs)
 #  make uninstall | clean | deps | help
@@ -36,9 +37,12 @@ else
     RFCOMM_OBJ      = $(BUILDDIR)/bt_rfcomm_macos.o
 endif
 
-.PHONY: all clean install uninstall deps help
+.PHONY: all clean install uninstall deps help bt_kiss_bridge bt_sniffer ble_kiss_bridge
 
 all: $(BINDIR)/bt_kiss_bridge $(BINDIR)/bt_sniffer $(BINDIR)/ble_kiss_bridge
+bt_kiss_bridge: $(BINDIR)/bt_kiss_bridge
+bt_sniffer: $(BINDIR)/bt_sniffer
+ble_kiss_bridge: $(BINDIR)/ble_kiss_bridge
 
 $(BUILDDIR) $(BINDIR):
 	mkdir -p $@
@@ -89,7 +93,7 @@ else
 endif
 
 help:
-	@echo "Targets: all (default), install [PREFIX=/usr], uninstall, clean, deps, help"
+	@echo "Targets: all (default), bt_kiss_bridge, bt_sniffer, ble_kiss_bridge, install [PREFIX=/usr], uninstall, clean, deps, help"
 	@echo "  bin/bt_kiss_bridge   Bluetooth (BLE + Classic) KISS TNC bridge to a PTY or TCP"
 	@echo "  bin/bt_sniffer       transparent KISS tap between the bridge and a client"
 	@echo "  bin/ble_kiss_bridge  the old name (a link)"

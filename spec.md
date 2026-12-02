@@ -7,7 +7,7 @@ every change.
 
 | Date | Change |
 |---|---|
-| 2026-12-02 | **Its own repository** (Gustavo: "there is a tool to connect kiss serial from a BLE and bluetooth at AX25ToolKit, please move it to repo and link it, also full document it, it is important to be set as a tool on its own"). Moved from AX25Toolkit (as of its commit 943d1cc): `bt_kiss_bridge`, `bt_sniffer`, the BLE / RFCOMM layers (`lib/bt_*`), `lib/ax25dump.hpp` (a copy: AX25Toolkit's own tools keep theirs), `etc/ble_kiss_monitor.py`, the radio guides (now docs/RADIOS.md) and design chapters (now docs/DESIGN.md). New: a standalone Makefile (all, install, uninstall, clean, deps, help), the full README, this spec, a CI build for Linux and macOS, the MIT licence. AX25Toolkit builds and installs it from the submodule `external/BTKissBridge`. |
+| 2026-12-02 | **Its own repository** (Gustavo: "there is a tool to connect kiss serial from a BLE and bluetooth at AX25ToolKit, please move it to repo and link it, also full document it, it is important to be set as a tool on its own"). Moved from AX25Toolkit (as of its commit 943d1cc): `bt_kiss_bridge`, `bt_sniffer`, the BLE / RFCOMM layers (`lib/bt_*`), `lib/ax25dump.hpp` (a copy: AX25Toolkit's own tools keep theirs), `etc/ble_kiss_monitor.py`, the radio guides (now docs/RADIOS.md), the reference chapters §18, §19, §23 of its README (now docs/REFERENCE.md) and design chapters (now docs/DESIGN.md). New: a standalone Makefile (all, install, uninstall, clean, deps, help), the full README, this spec, a CI build for Linux and macOS, the MIT licence. AX25Toolkit builds and installs it from the submodule `external/BTKissBridge`. |
 
 ## 0. Decisions
 

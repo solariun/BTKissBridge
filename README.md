@@ -42,6 +42,9 @@ own and works with any KISS program.
 13. [How it works](#how-it-works)
 14. [Licence](#licence)
 
+In depth: [docs/REFERENCE.md](docs/REFERENCE.md) (each program's full reference),
+[docs/RADIOS.md](docs/RADIOS.md) (radios), [docs/DESIGN.md](docs/DESIGN.md) (internals).
+
 ---
 
 ## What is in the box
@@ -62,6 +65,7 @@ own and works with any KISS program.
 | `lib/bt_ble_macos.mm` | BLE on macOS: CoreBluetooth |
 | `lib/bt_rfcomm_macos.h/.mm` | Classic Bluetooth RFCOMM on macOS: IOBluetooth (on Linux: BlueZ sockets, in the bridge) |
 | `lib/ax25dump.hpp` | AX.25 control-field decoding and hex dumps for the monitor (same format as AX25Toolkit's tools) |
+| `docs/REFERENCE.md` | the full reference of each program: every mode and option in depth, TCP server mode, keep-alives, platform notes, automatic reconnection, debugging BLE traffic, output formats |
 | `docs/RADIOS.md` | radio set-up guides and verification procedures |
 | `docs/DESIGN.md` | architecture, data flow, BLE implementation notes |
 | `spec.md` | this repository's specification: decisions, requirements, evidence, open problems |
@@ -331,7 +335,9 @@ from programs are written to the radio as they are — in chunks no longer than 
 ATT MTU allows, without response unless asked — and bytes from the radio are passed to
 every client as they arrive (the monitor reassembles KISS frames only to show them).
 BLE notifications are enabled through the CCCD; on Linux the bridge checks the LE bond
-and warns before the first silent transmit. Architecture, class and data-flow diagrams,
+and warns before the first silent transmit. It is made to run unattended: when the radio
+goes away (power, range, timeout) it reconnects — up to 10 tries, 5 s apart — while the
+PTY (and `/tmp/kiss`) or the TCP server stays up, so programs keep their connection. Architecture, class and data-flow diagrams,
 and the BLE implementation notes (notifications, chunking against the ATT MTU, write
 without response, direct writes): [docs/DESIGN.md](docs/DESIGN.md).
 
